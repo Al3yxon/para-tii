@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para ti 💙</title>
+  <style>
+    :root{
+      --azul-claro:#cfe9ff;
+      --azul:#6aa9ff;
+      --azul-oscuro:#2b5cff;
+      --blanco:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, var(--azul-claro), #eef7ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#123;
+    }
+    .card{
+      background: var(--blanco);
+      width: min(92%, 420px);
+      border-radius: 24px;
+      padding: 28px 22px 26px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.12);
+      text-align:center;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%,100%{transform: translateY(0)}
+      50%{transform: translateY(-6px)}
+    }
+    .heart{
+      font-size: 40px;
+      color: var(--azul);
+      margin-bottom: 10px;
+    }
+    h1{
+      margin: 6px 0 10px;
+      font-size: 1.6rem;
+      color: var(--azul-oscuro);
+    }
+    p{
+      line-height: 1.6;
+      margin: 10px 0 14px;
+      font-size: .98rem;
+    }
+    .highlight{color: var(--azul-oscuro); font-weight:600}
+    .buttons{
+      display:flex;
+      gap:12px;
+      margin-top: 16px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    button{
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: .95rem;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,.12);
+    }
+    .yes{
+      background: linear-gradient(135deg, var(--azul), var(--azul-oscuro));
+      color: white;
+    }
+    .no{
+      background: #e6f2ff;
+      color: var(--azul-oscuro);
+    }
+    button:hover{transform: translateY(-2px)}
+    footer{
+      margin-top: 18px;
+      font-size: .75rem;
+      color:#567;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart">💙</div>
+    <h1>Para ti</h1>
+    <p>
+      No somos perfectas, ni estamos cerca, pero cada vez que hablo contigo
+      siento calma. Pensé en ti al hacer esto, porque aunque no nos podamos ver mereces una pedida linda.
+    </p>
+    <p>
+      Así que aquí va, sin rodeos:
+    </p>
+    <h1>¿Quieres ser mi novia?</h1>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Sí 💙</button>
+      <button class="no" onclick="moveNo(this)">Mmm…</button>
+    </div>
+
+    <footer>
+      Hecho con cariño, especialmente para ti.
+    </footer>
+  </div>
+
+  <script>
+    function sayYes(){
+      document.querySelector('.card').innerHTML = `
+        <div class='heart'>💙✨</div>
+        <h1>Sabía que dirías que sí</h1>
+        <p>
+          Gracias por hacerme tan feliz.
+          Prometo cuidarte, apoyarte y elegirte cada día.
+        </p>
+        <h1>💙</h1>
+        <footer>Este es solo el comienzo.</footer>
+      `;
+    }
+    function moveNo(btn){
+      const x = Math.random()*120 - 60;
+      const y = Math.random()*120 - 60;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+</body>
+</html>
